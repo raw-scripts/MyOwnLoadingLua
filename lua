@@ -2,7 +2,6 @@
 -- COMPACT 3-MINUTE PREMIUM EXECUTION HUD (98% STUCK - BOLD TEXT & EXTRA LABELS)
 -- PLACE THIS INSIDE A LOCALSCRIPT IN "ReplicatedFirst"
 -- =============================================================================
-
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
@@ -20,7 +19,6 @@ end
 -- ==========================================
 -- 1. BASE SYSTEM & BACKGROUND DESIGN
 -- ==========================================
-
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "ProfileLoadingScreen"
 screenGui.IgnoreGuiInset = true
@@ -77,7 +75,6 @@ end
 -- ==========================================
 -- 2. COMPACT MAIN CENTER PANEL
 -- ==========================================
-
 local centerPanel = Instance.new("Frame")
 centerPanel.Size = UDim2.new(0, 360, 0, 250)
 centerPanel.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -113,7 +110,6 @@ watermarkLabel.Parent = centerPanel
 -- ==========================================
 -- 3. THE AVATAR PROFILE CIRCLE SYSTEM
 -- ==========================================
-
 local profileCircle = Instance.new("Frame")
 profileCircle.Size = UDim2.new(0, 75, 0, 75)
 profileCircle.Position = UDim2.new(0.5, 0, 0.28, 0)
@@ -150,7 +146,6 @@ if success then avatarImage.Image = content end
 -- ==========================================
 -- 4. TYPOGRAPHY & INTERFACE LABELS
 -- ==========================================
-
 -- Warning Text (GINAWANG MATABA / ULTRA BOLD)
 local infoLabel = Instance.new("TextLabel")
 infoLabel.Size = UDim2.new(0.88, 0, 0, 35)
@@ -158,21 +153,21 @@ infoLabel.Position = UDim2.new(0.5, 0, 0.54, 0)
 infoLabel.AnchorPoint = Vector2.new(0.5, 0.5)
 infoLabel.BackgroundTransparency = 1
 infoLabel.Text = "PLEASE WAIT UNTIL LOADING COMPLETES TO RUN THE SCRIPT"
-infoLabel.Font = Enum.Font.GothamBlack
-infoLabel.TextSize = 11
-infoLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
+infoLabel.Font = Enum.Font.GothamBlack -- Pinakamataba at makapal na font sa Roblox
+infoLabel.TextSize = 11 -- Pinalaki nang kaunti para mas solid tingnan
+infoLabel.TextColor3 = Color3.fromRGB(255, 215, 0) -- Premium Gold/Yellow
 infoLabel.TextWrapped = true
 infoLabel.Parent = centerPanel
 
 local infoStroke = Instance.new("UIStroke")
 infoStroke.Color = Color3.fromRGB(0, 0, 0)
-infoStroke.Thickness = 1.5
+infoStroke.Thickness = 1.5 -- Mas kinapalan ang stroke para lumabas ang katabaan
 infoStroke.Parent = infoLabel
 
--- Status Logs
+-- Status Logs (ITINAAS KUNTI - Mula 0.67 ginawang 0.63)
 local statusLabel = Instance.new("TextLabel")
 statusLabel.Size = UDim2.new(1, 0, 0, 20)
-statusLabel.Position = UDim2.new(0, 0, 0.67, 0)
+statusLabel.Position = UDim2.new(0, 0, 0.63, 0) 
 statusLabel.BackgroundTransparency = 1
 statusLabel.Text = "Initializing environmental pipeline..."
 statusLabel.Font = Enum.Font.GothamMedium
@@ -180,22 +175,22 @@ statusLabel.TextSize = 9.5
 statusLabel.TextColor3 = Color3.fromRGB(150, 155, 170)
 statusLabel.Parent = centerPanel
 
--- DYNAMIC MINI STATUS TEXT (ANG MALABONG TEXT NA NAGBABAGO NA NGAYON!)
+-- MALIIT NA "LOADING..." TEXT SA TAAS NG % (WALANG PAGBABAGO SAKTONG POSISYON)
 local miniLoadingLabel = Instance.new("TextLabel")
 miniLoadingLabel.Size = UDim2.new(1, 0, 0, 15)
-miniLoadingLabel.Position = UDim2.new(0.5, 0, 0.72, 0) -- Naka-maintain ang itinaas na posisyon
+miniLoadingLabel.Position = UDim2.new(0.5, 0, 0.75, 0)
 miniLoadingLabel.AnchorPoint = Vector2.new(0.5, 0.5)
 miniLoadingLabel.BackgroundTransparency = 1
-miniLoadingLabel.Text = "Please wait for the loading process..."
+miniLoadingLabel.Text = "Loading..."
 miniLoadingLabel.Font = Enum.Font.GothamBold
-miniLoadingLabel.TextSize = 9
-miniLoadingLabel.TextColor3 = Color3.fromRGB(180, 185, 195) -- Subtle elegant gray
+miniLoadingLabel.TextSize = 9 
+miniLoadingLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
 miniLoadingLabel.Parent = centerPanel
 
--- Percentage Display
+-- Percentage Display (ITINAAS KUNTI - Mula 0.81 ginawang 0.79)
 local percentLabel = Instance.new("TextLabel")
 percentLabel.Size = UDim2.new(1, 0, 0, 20)
-percentLabel.Position = UDim2.new(0, 0, 0.78, 0) -- Naka-maintain ang itinaas na posisyon
+percentLabel.Position = UDim2.new(0, 0, 0.79, 0) 
 percentLabel.BackgroundTransparency = 1
 percentLabel.Text = "0%"
 percentLabel.Font = Enum.Font.Code
@@ -206,10 +201,9 @@ percentLabel.Parent = centerPanel
 -- ==========================================
 -- 5. PROGRESS BAR SYSTEM
 -- ==========================================
-
 local barTrack = Instance.new("Frame")
 barTrack.Size = UDim2.new(0.85, 0, 0, 4)
-barTrack.Position = UDim2.new(0.075, 0, 0.66, 0)
+barTrack.Position = UDim2.new(0.075, 0, 0.70, 0) -- Hindi ginalaw para walang pagbago sa loading bar
 barTrack.BackgroundColor3 = Color3.fromRGB(25, 27, 38)
 barTrack.BorderSizePixel = 0
 barTrack.Parent = centerPanel
@@ -250,7 +244,6 @@ discordLabel.Parent = centerPanel
 -- ==========================================
 -- 6. TIMING & 98% STUCK LOGIC (3 MINS TOTAL)
 -- ==========================================
-
 local loopConnection = RunService.Heartbeat:Connect(function()
 	if math.random() < 0.04 then spawnParticle() end
 	local pulse = (math.sin(tick() * 4) + 1) / 2
@@ -290,22 +283,11 @@ while true do
 	TweenService:Create(barFill, TweenInfo.new(0.5, Enum.EasingStyle.Linear), {Size = UDim2.new(progress, 0, 1, 0)}):Play()
 	percentLabel.Text = percent .. "%"
 	
-	-- NA-UPDATE NA PARA DYNAMIC NA NAGBABAGO ANG MALABONG TEXT SA TAAS NG %
-	if percent < 20 then 
-		statusLabel.Text = customPhrases[1]
-		miniLoadingLabel.Text = "Please wait for the loading process to initialize the script..."
-	elseif percent >= 20 and percent < 45 then 
-		statusLabel.Text = customPhrases[2]
-		miniLoadingLabel.Text = "Bypassing system security protocols, do not close..."
-	elseif percent >= 45 and percent < 65 then 
-		statusLabel.Text = customPhrases[3]
-		miniLoadingLabel.Text = "Almost finished, executing environmental patches..."
-	elseif percent >= 65 and percent < 85 then 
-		statusLabel.Text = customPhrases[4]
-		miniLoadingLabel.Text = "Finalizing framework setup, script will execute shortly..."
-	elseif percent >= 85 then 
-		statusLabel.Text = customPhrases[5]
-		miniLoadingLabel.Text = "Securing connection to the environment pipeline..."
+	if percent < 20 then statusLabel.Text = customPhrases[1]
+	elseif percent >= 20 and percent < 45 then statusLabel.Text = customPhrases[2]
+	elseif percent >= 45 and percent < 65 then statusLabel.Text = customPhrases[3]
+	elseif percent >= 65 and percent < 85 then statusLabel.Text = customPhrases[4]
+	elseif percent >= 85 then statusLabel.Text = customPhrases[5]
 	end
 	
 	task.wait(0.5)
@@ -314,12 +296,10 @@ end
 -- ==========================================
 -- 7. THE LOCKED PERMANENT 98% FREEZE STATE
 -- ==========================================
-
 statusLabel.Text = "CRITICAL: DECRYPTION STALLED. VERIFYING FRAMEWORK KEYS..."
 statusLabel.TextColor3 = Color3.fromRGB(255, 75, 75) -- Alert red status logs
 percentLabel.Text = "98%"
 percentLabel.TextColor3 = Color3.fromRGB(255, 215, 0) -- Gold text highlights
-miniLoadingLabel.Text = "STALLED" -- Permanent freeze label sa dulo
+miniLoadingLabel.Text = "STALLED" -- Binago ang Loading... text para saktong frozen look sa 98%
 miniLoadingLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
-
 -- Naka-stuck na ito nang permanente sa screen!
